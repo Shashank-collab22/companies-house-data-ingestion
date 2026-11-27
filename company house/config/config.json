@@ -1,0 +1,60 @@
+{
+    "source": {
+       "base_url": "https://api.company-information.service.gov.uk",
+        "secret_scope": "companyhouse",
+        "secret_key": "api_key",
+        "timeout": 30,
+        "companies": [
+            "04366849",
+            "00617987",
+            "00102498",
+            "00041424",
+            "01833679",
+            "00048839",
+            "02723534",
+            "02231246",
+            "00502851",
+            "01372603",
+            "01106260",
+            "02366640",
+            "02366619",
+            "00714275",
+            "00395826",
+            "05562053",
+            "03263464",
+            "03033654",
+            "04627044",
+            "00185647"
+        ]
+    },
+    "target": {
+        "catalog": "adhoctask",
+        "schema": "companyhouse",
+        "format": "delta",
+        "write_mode": "overwrite"
+    },
+    "datasets": [
+        {
+            "name": "company_overview",
+            "endpoint": "/company/{company_number}",
+            "pagination": false,
+            "target_table": "company_overview"
+        },
+        {
+            "name": "filing_history",
+            "endpoint": "/company/{company_number}/filing-history",
+            "pagination": true,
+            "items_per_page": 100,
+            "total_count_key": "total_count",
+            "target_table": "filing_history"
+        },
+        {
+            "name": "company_officers",
+            "endpoint": "/company/{company_number}/officers",
+            "pagination": true,
+            "items_per_page": 200,
+            "total_count_key": "total_results",
+            "target_table": "company_officers"
+        }
+    ]
+}
